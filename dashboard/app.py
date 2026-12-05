@@ -15,20 +15,21 @@ MODEL_DIR = BASE_DIR / "models"
 DATA_PATH = BASE_DIR / "data" / "credit_clean.csv"
 
 COLORS = {
-    "bg": "#111C16",
-    "card": "#1A2920",
-    "border": "#2A3E31",
-    "grid": "#2A3E31",
-    "text": "#EDF5E1",
-    "muted": "#9BB3A2",
-    "blue": "#7ED9A6",
-    "cyan": "#5CC8B8",
-    "green": "#B5E26A",
-    "amber": "#F2C14E",
-    "red": "#F07560",
-    "violet": "#A9D18E",
-    "gold": "#D7F28E",
-    "gold_dark": "#B3D96A",
+    "bg": "#F3F4EE",
+    "card": "#FFFFFF",
+    "border": "#E1E5D8",
+    "grid": "#ECEFE5",
+    "text": "#141B12",
+    "muted": "#6B7468",
+    "blue": "#1F7A7A",
+    "cyan": "#2A9D8F",
+    "green": "#6DB81F",
+    "amber": "#E2A10B",
+    "red": "#E0533D",
+    "violet": "#4E8A3E",
+    "gold": "#B8E62E",
+    "gold_dark": "#8CC21A",
+    "accent": "#5FA81C",
 }
 MODEL_COLORS = {"Logistic Regression": COLORS["blue"], "Random Forest": COLORS["green"]}
 
@@ -104,14 +105,14 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textare
     font-family: 'Inter', sans-serif !important;
 }}
 [data-testid="stAppViewContainer"] {{
-    background: radial-gradient(1200px 600px at 10% -10%, #1F3A28 0%, {COLORS["bg"]} 55%);
+    background: radial-gradient(1100px 560px at 95% -10%, #EAF7C8 0%, {COLORS["bg"]} 55%);
 }}
 header[data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stDecoration"], [data-testid="stToolbarActions"], #MainMenu, footer {{ display: none !important; }}
 .block-container {{ padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1400px; }}
 
 [data-testid="stSidebar"] {{
-    background: #0E1812;
+    background: #FFFFFF;
     border-right: 1px solid {COLORS["border"]};
 }}
 [data-testid="stSidebar"] .block-container {{ padding-top: 1rem; }}
@@ -120,7 +121,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .brand-logo {{
     width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
     background: linear-gradient(135deg, {COLORS["gold"]}, {COLORS["gold_dark"]}); font-size: 1.3rem;
-    box-shadow: 0 6px 18px rgba(215, 242, 142, .25);
+    box-shadow: 0 6px 18px rgba(140, 194, 26, .30);
 }}
 .brand-title {{ font-weight: 800; font-size: 1.02rem; color: {COLORS["text"]}; line-height: 1.1; }}
 .brand-sub {{ font-size: .72rem; color: {COLORS["muted"]}; letter-spacing: .08em; text-transform: uppercase; }}
@@ -129,7 +130,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .page-sub {{ color: {COLORS["muted"]}; margin: .2rem 0 1.4rem; font-size: .95rem; }}
 
 .kpi {{
-    background: linear-gradient(180deg, {COLORS["card"]} 0%, #16241C 100%);
+    background: {COLORS["card"]}; box-shadow: 0 1px 2px rgba(20, 27, 18, .04);
     border: 1px solid {COLORS["border"]}; border-radius: 16px; padding: 1.05rem 1.2rem;
     position: relative; overflow: hidden; height: 100%;
 }}
@@ -148,17 +149,17 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 
 .hero {{
     display: grid; grid-template-columns: 1.55fr 1fr; gap: 2rem; align-items: center;
-    background: linear-gradient(135deg, #22402C 0%, {COLORS["bg"]} 75%);
+    background: linear-gradient(135deg, #F1F9DC 0%, #FFFFFF 65%);
     border: 1px solid {COLORS["border"]}; border-radius: 22px; padding: 1.8rem 2rem; margin-bottom: 1.4rem;
 }}
 @media (max-width: 900px) {{ .hero {{ grid-template-columns: 1fr; }} }}
-.hero-eyebrow {{ color: {COLORS["gold"]}; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }}
+.hero-eyebrow {{ color: {COLORS["accent"]}; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }}
 .hero-title {{ color: {COLORS["text"]}; font-size: 2.3rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: .45rem 0 .7rem; }}
-.hero-title span {{ color: {COLORS["gold"]}; }}
+.hero-title span {{ color: {COLORS["accent"]}; }}
 .hero-sub {{ color: {COLORS["muted"]}; font-size: .95rem; line-height: 1.6; max-width: 640px; }}
 .hero-chips {{ display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }}
 .hero-chips span {{
-    border: 1px solid {COLORS["border"]}; background: rgba(255,255,255,.03); color: {COLORS["text"]};
+    border: 1px solid {COLORS["border"]}; background: #FFFFFF; color: {COLORS["text"]};
     border-radius: 999px; padding: .3rem .8rem; font-size: .78rem; font-weight: 600;
 }}
 
@@ -166,7 +167,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
     aspect-ratio: 1.586; width: 100%; max-width: 420px; justify-self: center; border-radius: 20px;
     padding: 1.3rem 1.5rem; position: relative; overflow: hidden; color: #fff;
     background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 75%, #000) 0%, var(--c2) 100%);
-    border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 48px rgba(0,0,0,.45);
+    border: 1px solid rgba(255,255,255,.18); box-shadow: 0 18px 36px rgba(20, 27, 18, .18);
     display: flex; flex-direction: column; justify-content: space-between;
 }}
 .cc::before {{
@@ -180,7 +181,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .cc > * {{ position: relative; z-index: 1; }}
 .cc-stack {{
     margin-top: 26px; overflow: visible;
-    box-shadow: 0 -13px 0 -6px {COLORS["gold"]}, 0 -26px 0 -12px {COLORS["gold_dark"]}, 0 24px 48px rgba(0,0,0,.45);
+    box-shadow: 0 -13px 0 -6px {COLORS["gold"]}, 0 -26px 0 -12px {COLORS["gold_dark"]}, 0 18px 36px rgba(20, 27, 18, .18);
 }}
 .cc-stack::before, .cc-stack::after {{ display: none; }}
 .cc-top {{ display: flex; justify-content: space-between; align-items: center; }}
@@ -202,6 +203,7 @@ div[data-testid="stForm"] {{
 }}
 [data-testid="stPlotlyChart"] {{
     background: {COLORS["card"]}; border: 1px solid {COLORS["border"]}; border-radius: 16px; padding: .4rem .5rem;
+    box-shadow: 0 1px 2px rgba(20, 27, 18, .04);
 }}
 
 .risk-card {{
@@ -227,7 +229,7 @@ div[data-testid="stForm"] {{
 }}
 .stButton > button[kind^="primary"], [data-testid="stFormSubmitButton"] button,
 .stDownloadButton > button[kind^="primary"] {{
-    background: linear-gradient(135deg, {COLORS["gold"]}, {COLORS["gold_dark"]}); border: none; color: #111C16; font-weight: 700;
+    background: linear-gradient(135deg, {COLORS["gold"]}, {COLORS["gold_dark"]}); border: none; color: #141B12; font-weight: 700;
 }}
 .stTabs [data-baseweb="tab-list"] {{ gap: .4rem; }}
 .stTabs [data-baseweb="tab"] {{
@@ -314,7 +316,7 @@ def load_models():
 
 def style(fig, height=340, title=None):
     fig.update_layout(
-        template="plotly_dark",
+        template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color=COLORS["text"], size=12),
@@ -432,9 +434,9 @@ with st.sidebar:
             "icon": {"color": COLORS["muted"], "font-size": "15px"},
             "nav-link": {
                 "font-size": "14px", "font-weight": "500", "color": COLORS["text"], "margin": "3px 0",
-                "border-radius": "10px", "padding": "10px 14px", "--hover-color": "#22362A",
+                "border-radius": "10px", "padding": "10px 14px", "--hover-color": "#F1F6E4",
             },
-            "nav-link-selected": {"background": COLORS["gold"], "color": "#111C16", "font-weight": "700"},
+            "nav-link-selected": {"background": COLORS["gold"], "color": COLORS["text"], "font-weight": "700"},
         },
     )
     st.markdown("<br>", unsafe_allow_html=True)
@@ -466,7 +468,7 @@ def hero():
         'Logistic Regression sebagai baseline dibandingkan dengan Random Forest.</div>'
         f'<div class="hero-chips"><span>UCI · Taiwan 2005</span><span>{total} nasabah</span><span>23 fitur</span><span>ROC-AUC {auc}</span></div>'
         '</div>'
-        f'<div class="cc cc-stack" style="--c1:#3D8C4A;--c2:#123A20">'
+        f'<div class="cc cc-stack" style="--c1:#2FA39A;--c2:#0F5450">'
         '<div class="cc-top"><div class="cc-chip"></div><div class="cc-brand">Kartu Kredit</div></div>'
         '<div class="cc-number">•••• •••• •••• 2005</div>'
         f'<div class="cc-bottom"><div>Nasabah<b>{total}</b></div><div>Gagal bayar<b>{rate}%</b></div><div>Model terbaik<b>{best_name}</b></div></div>'
@@ -510,7 +512,7 @@ def page_overview():
     left, right = st.columns(2)
     with left:
         late = data.groupby("Bulan Telat")["DEFAULT"].agg(["mean", "size"]).reset_index()
-        fig = go.Figure(go.Scatter(x=late["Bulan Telat"], y=100 * late["mean"], mode="lines+markers+text", line=dict(color=COLORS["red"], width=3), marker=dict(size=9), text=[f"{v:.0f}%" for v in 100 * late["mean"]], textposition="top center", customdata=late["size"], hovertemplate="%{x} bulan telat<br>Gagal bayar: %{y:.1f}%<br>Nasabah: %{customdata:,}<extra></extra>", fill="tozeroy", fillcolor="rgba(240,117,96,0.12)"))
+        fig = go.Figure(go.Scatter(x=late["Bulan Telat"], y=100 * late["mean"], mode="lines+markers+text", line=dict(color=COLORS["red"], width=3), marker=dict(size=9), text=[f"{v:.0f}%" for v in 100 * late["mean"]], textposition="top center", customdata=late["size"], hovertemplate="%{x} bulan telat<br>Gagal bayar: %{y:.1f}%<br>Nasabah: %{customdata:,}<extra></extra>", fill="tozeroy", fillcolor="rgba(224,83,61,0.10)"))
         fig.update_traces(cliponaxis=False)
         fig.update_xaxes(title="Jumlah bulan telat (6 bulan terakhir)", dtick=1, range=[-0.4, 6.4])
         fig.update_yaxes(title="Tingkat gagal bayar (%)", range=[0, 100])
@@ -596,7 +598,7 @@ def page_predict():
     if "in_LIMIT_BAL" not in st.session_state:
         apply_preset("Risiko Sedang")
 
-    st.markdown('<span style="color:#9BB3A2;font-size:.85rem">Isi cepat dengan contoh profil:</span>', unsafe_allow_html=True)
+    st.markdown('<span style="color:#6B7468;font-size:.85rem">Isi cepat dengan contoh profil:</span>', unsafe_allow_html=True)
     p1, p2, p3, _ = st.columns([1, 1, 1, 3])
     p1.button("🟢 Risiko Rendah", on_click=apply_preset, args=("Risiko Rendah",), width="stretch")
     p2.button("🟡 Risiko Sedang", on_click=apply_preset, args=("Risiko Sedang",), width="stretch")
@@ -661,9 +663,9 @@ def page_predict():
                     bgcolor="rgba(0,0,0,0)",
                     borderwidth=0,
                     steps=[
-                        dict(range=[0, 60 * threshold], color="rgba(181,226,106,0.18)"),
-                        dict(range=[60 * threshold, 100 * threshold], color="rgba(242,193,78,0.18)"),
-                        dict(range=[100 * threshold, 100], color="rgba(240,117,96,0.18)"),
+                        dict(range=[0, 60 * threshold], color="rgba(109,184,31,0.18)"),
+                        dict(range=[60 * threshold, 100 * threshold], color="rgba(226,161,11,0.18)"),
+                        dict(range=[100 * threshold, 100], color="rgba(224,83,61,0.18)"),
                     ],
                     threshold=dict(line=dict(color=COLORS["text"], width=3), thickness=0.8, value=100 * threshold),
                 ),
